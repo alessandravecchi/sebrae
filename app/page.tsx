@@ -41,11 +41,14 @@ import {
 export default function ONGDoFuturoPage() {
   const whatsNumber = "+554899832081"; // seu número no formato E.164
   const preMsg = encodeURIComponent("Olá! Tenho interesse no programa ONG do Futuro.");
-  const preMsgJoin = encodeURIComponent("Olá! Quero conhecer melhor o ONG do Futuro para parceria com o SEBRAE.");
+  const preMsgJoin = encodeURIComponent(
+    "Olá! Quero conhecer melhor o ONG do Futuro para parceria com o SEBRAE."
+  );
 
   // >>> nomes de arquivos solicitados <<<
   const pdfProjetoUrl = "/projeto-ong-do-futuro.pdf";
   const pdfOnePagerUrl = "/Cuidatoria.pdf";
+  const pdfPlataformaUrl = "/plataforma-cuidatoria360.pdf"; // coloque aqui o nome real do PDF da plataforma
 
   return (
     <div
@@ -60,9 +63,14 @@ export default function ONGDoFuturoPage() {
       }
     >
       <Hero pdfUrl={pdfProjetoUrl} whatsNumber={whatsNumber} preMsgJoin={preMsgJoin} />
+
       <ImpactNumbers />
       <WhySection />
       <Steps />
+
+      {/* NOVA SEÇÃO — plataforma Cuidatoria 360° em ação */}
+      <PlatformShowcase pdfUrl={pdfPlataformaUrl} />
+
       <SpaceHub />
 
       <ImpactoEBeneficios
@@ -117,8 +125,9 @@ function Hero({
           className="lg:col-span-7"
         >
           <div className="flex items-center gap-3 mb-6">
+            {/* LOGO SEBRAE — usando sebrae.ico */}
             <img
-              src="/sebrae-logo.png"
+              src="/sebrae.ico"
               alt="SEBRAE"
               className="h-12 w-auto object-contain drop-shadow"
               onError={(e) => {
@@ -150,6 +159,17 @@ function Hero({
                 className="flex items-center gap-2"
               >
                 Quero conhecer com o SEBRAE <ChevronRight className="h-5 w-5" />
+              </a>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              className="border-[var(--cui-gold)]/60 text-[var(--cui-gold)] hover:bg-[var(--cui-gold)]/10"
+            >
+              <a href={pdfUrl} download className="flex items-center gap-2">
+                <Download className="h-4 w-4" />
+                Baixar projeto completo (PDF)
               </a>
             </Button>
           </div>
@@ -268,14 +288,33 @@ function WhySection() {
 /** SEÇÃO — Espaço de Acolhimento com IMAGEM */
 function SpaceHub() {
   const bullets = [
-    { icon: HelpCircle, title: "Acolhimento & Orientação", desc: "Balcão presencial para dúvidas e direcionamento individual." },
-    { icon: BookOpenCheck, title: "Capacitações contínuas", desc: "Oficinas e mentorias presenciais/híbridas mensais." },
-    { icon: ClipboardCheck, title: "Regularização na prática", desc: "Checklists, modelos e conferência documental." },
-    { icon: Target, title: "Plantões Edital Certo", desc: "Análise de editais e criação guiada de projetos." },
+    {
+      icon: HelpCircle,
+      title: "Acolhimento & Orientação",
+      desc: "Balcão presencial para dúvidas e direcionamento individual.",
+    },
+    {
+      icon: BookOpenCheck,
+      title: "Capacitações contínuas",
+      desc: "Oficinas e mentorias presenciais/híbridas mensais.",
+    },
+    {
+      icon: ClipboardCheck,
+      title: "Regularização na prática",
+      desc: "Checklists, modelos e conferência documental.",
+    },
+    {
+      icon: Target,
+      title: "Plantões Edital Certo",
+      desc: "Análise de editais e criação guiada de projetos.",
+    },
   ] as const;
 
   return (
-    <section id="espaco" className="relative py-16 border-y border-white/10 bg-gradient-to-b from-white/5 to-transparent">
+    <section
+      id="espaco"
+      className="relative py-16 border-y border-white/10 bg-gradient-to-b from-white/5 to-transparent"
+    >
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7">
           <div className="flex items-center gap-3">
@@ -344,6 +383,122 @@ function SpaceHub() {
         <div className="lg:col-span-12 mt-2 rounded-xl border border-white/10 bg-gradient-to-r from-[var(--cui-teal)]/10 to-[var(--cui-orange)]/10 p-4 text-white/85">
           <strong>Resultado esperado:</strong> mais regularizações concluídas, projetos prontos para editais e prestação
           de contas padronizada — tudo monitorado em dashboard, pronto para diálogo com o SEBRAE.
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** ---------- NOVA SEÇÃO: Plataforma Cuidatoria 360° em ação ---------- */
+
+function PlatformShowcase({ pdfUrl }: { pdfUrl: string }) {
+  return (
+    <section id="plataforma" className="py-16 border-t border-white/10 bg-white/5">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 mb-10">
+          <div className="max-w-xl">
+            <h2 className="text-3xl md:text-4xl font-black mb-3">
+              Cuidatoria 360° — inteligência que sustenta o{" "}
+              <span className="text-[var(--cui-teal)]">ONG do Futuro</span>.
+            </h2>
+            <p className="text-white/80">
+              O programa não é apenas metodologia. Ele se apoia em uma{" "}
+              <strong>plataforma de inteligência, compliance e dados em tempo real</strong>, já pronta para uso, que
+              organiza CNPJs, certidões, editais e painéis territoriais em um só lugar. O SEBRAE passa a enxergar o
+              ecossistema de OSC como um cliente corporativo, com visão 360°.
+            </p>
+            <ul className="mt-4 space-y-2 text-white/85 text-sm md:text-base">
+              <li className="flex gap-2">
+                <CheckCircle2 className="mt-1 h-4 w-4 text-[var(--cui-teal)]" />
+                Painéis de conformidade e score de OSC para reduzir riscos de parceria.
+              </li>
+              <li className="flex gap-2">
+                <CheckCircle2 className="mt-1 h-4 w-4 text-[var(--cui-teal)]" />
+                Consulta de CNPJ/CPF com leitura automática de certidões e restrições.
+              </li>
+              <li className="flex gap-2">
+                <CheckCircle2 className="mt-1 h-4 w-4 text-[var(--cui-teal)]" />
+                Mapa territorial para cruzar OSC, demandas e oportunidades de fomento.
+              </li>
+              <li className="flex gap-2">
+                <CheckCircle2 className="mt-1 h-4 w-4 text-[var(--cui-teal)]" />
+                Base escalável: o que começar com 100 OSC pode virar política estadual ou nacional.
+              </li>
+            </ul>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button
+                asChild
+                className="bg-[var(--cui-orange)] hover:bg-[#008FCC] flex items-center gap-2"
+              >
+                <a href="#contato">
+                  <Sparkles className="h-5 w-5" />
+                  Quero ver a demonstração completa
+                </a>
+              </Button>
+
+              <Button
+                asChild
+                className="bg-gradient-to-r from-[var(--cui-gold)] to-[var(--cui-orange)] text-[var(--cui-ink)] hover:opacity-90 flex items-center gap-2"
+              >
+                <a href={pdfUrl} download>
+                  <FileText className="h-5 w-5" />
+                  Baixar PDF da plataforma
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          <div className="flex-1 grid gap-4 md:grid-cols-2">
+            {/* Card LOGIN */}
+            <Card className="bg-black/40 border-white/10 overflow-hidden">
+              <CardContent className="p-0">
+                <div className="relative w-full h-60">
+                  <Image
+                    src="/login.png"
+                    alt="Tela de login — Cuidatoria 360°"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                </div>
+                <div className="p-4 text-sm text-white/85">
+                  <strong>Cuidatoria 360°</strong>: ambiente seguro, com perfis de acesso para SEBRAE, OSC e equipe
+                  técnica.
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Card PLATAFORMA */}
+            <Card className="bg-black/40 border-white/10 overflow-hidden">
+              <CardContent className="p-0">
+                <div className="relative w-full h-60">
+                  <Image
+                    src="/plataforma.png"
+                    alt="Dashboard — FINPACT / Cuidatoria 360°"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                </div>
+                <div className="p-4 text-sm text-white/85">
+                  <strong>FINPACT 360°</strong>: checagem completa de conformidade, editais inteligentes e painéis de
+                  decisão em um único lugar.
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-black/30 p-4 text-white/80 text-sm md:text-base">
+          <strong>Mensagem para o diretor do SEBRAE:</strong> o ONG do Futuro entrega resultado rápido (100 OSC em 9
+          meses), mas deixa um{" "}
+          <span className="font-semibold">
+            legado estratégico: uma base de dados viva e uma plataforma que o SEBRAE pode usar, replicar e ampliar
+            depois do projeto
+          </span>
+          . Não é um curso pontual — é infraestrutura de desenvolvimento do 3º setor alinhada à lógica de negócios do
+          SEBRAE.
         </div>
       </div>
     </section>
@@ -422,7 +577,9 @@ function ImpactoEBeneficios({ whatsNumber, pdfUrl }: { whatsNumber: string; pdfU
               </li>
               <li className="flex gap-3">
                 <Building2 className="h-6 w-6 mt-1 text-[var(--cui-teal)]" />
-                <span>HUB presencial (“Poupa Tempo do 3º Setor”) para acolhimento, plantões e capacitações contínuas.</span>
+                <span>
+                  HUB presencial (“Poupa Tempo do 3º Setor”) para acolhimento, plantões e capacitações contínuas.
+                </span>
               </li>
             </ul>
             <div className="mt-6 rounded-xl border border-white/10 bg-black/30 p-4 text-white/85">
@@ -725,11 +882,36 @@ function SponsorsCTA() {
 
 function Team() {
   const people = [
-    { name: "Aline Pascale", role: "Fundadora e CEO", img: "/team/aline.png", focus: "50% 25%" },
-    { name: "Alessandra Vecchi", role: "Diretora de Desenvolvimento e Soluções", img: "/team/alessandra.png", focus: "50% 25%" },
-    { name: "Rafael Cesár", role: "Agente de Inteligência Social", img: "/team/rafael.jpeg", focus: "50% 30%" },
-    { name: "Neusa Coelho", role: "CSO de Estratégia", img: "/team/neusa.png", focus: "50% 30%" },
-    { name: "Bruna Kadletz", role: "Presidente da Instituição Proponente", img: "/team/bruna.png", focus: "50% 30%" },
+    {
+      name: "Aline Pascale",
+      role: "Fundadora e CEO",
+      img: "/team/aline.png",
+      focus: "50% 25%",
+    },
+    {
+      name: "Alessandra Vecchi",
+      role: "Diretora de Desenvolvimento e Soluções",
+      img: "/team/alessandra.png",
+      focus: "50% 25%",
+    },
+    {
+      name: "Rafael Cesár",
+      role: "Agente de Inteligência Social",
+      img: "/team/rafael.jpeg",
+      focus: "50% 30%",
+    },
+    {
+      name: "Neusa Coelho",
+      role: "CSO de Estratégia",
+      img: "/team/neusa.png",
+      focus: "50% 30%",
+    },
+    {
+      name: "Bruna Kadletz",
+      role: "Presidente da Instituição Proponente",
+      img: "/team/bruna.png",
+      focus: "50% 30%",
+    },
   ] as const;
 
   return (
@@ -799,7 +981,9 @@ function Proponente() {
             </div>
             <div className="rounded-xl bg-black/30 border border-white/10 p-4 sm:col-span-2">
               <div className="text-sm text-white/60">Endereço</div>
-              <div className="font-semibold">R. Fernando Machado, 140 — Centro, Florianópolis/SC — 88020-130</div>
+              <div className="font-semibold">
+                R. Fernando Machado, 140 — Centro, Florianópolis/SC — 88020-130
+              </div>
             </div>
             <div className="rounded-xl bg-black/30 border border-white/10 p-4 flex items-center gap-2">
               <Mail className="h-4 w-4 text-[var(--cui-teal)]" />
@@ -850,4 +1034,5 @@ function Footer() {
     </footer>
   );
 }
+
 
