@@ -30,14 +30,18 @@ import {
 } from "lucide-react";
 
 /**
- * Cuidatoria — ONG do Futuro (Landing Page)
- * Paleta aprox.: teal #2FB7AD, orange #F4A520, gold #D4AF37, ink #0F1C1C
+ * ONG do Futuro — Landing Page SEBRAE
+ * Paleta SEBRAE:
+ *  --cui-teal   : #005CAA  (azul principal)
+ *  --cui-orange : #00A3E0  (azul claro / destaque)
+ *  --cui-gold   : #9EC5F8  (azul clarinho / apoio)
+ *  --cui-ink    : #0A1633  (fundo azul marinho)
  */
 
 export default function ONGDoFuturoPage() {
   const whatsNumber = "+554899832081"; // seu número no formato E.164
   const preMsg = encodeURIComponent("Olá! Tenho interesse no programa ONG do Futuro.");
-  const preMsgJoin = encodeURIComponent("Olá! Quero participar do ONG do Futuro.");
+  const preMsgJoin = encodeURIComponent("Olá! Quero conhecer melhor o ONG do Futuro para parceria com o SEBRAE.");
 
   // >>> nomes de arquivos solicitados <<<
   const pdfProjetoUrl = "/projeto-ong-do-futuro.pdf";
@@ -48,10 +52,10 @@ export default function ONGDoFuturoPage() {
       className="min-h-screen bg-[var(--cui-ink)] text-white"
       style={
         {
-          "--cui-teal": "#2FB7AD",
-          "--cui-orange": "#F4A520",
-          "--cui-gold": "#D4AF37",
-          "--cui-ink": "#0F1C1C",
+          "--cui-teal": "#005CAA",
+          "--cui-orange": "#00A3E0",
+          "--cui-gold": "#9EC5F8",
+          "--cui-ink": "#0A1633",
         } as React.CSSProperties
       }
     >
@@ -63,7 +67,7 @@ export default function ONGDoFuturoPage() {
 
       <ImpactoEBeneficios
         whatsNumber={whatsNumber}
-        pdfUrl={pdfOnePagerUrl} // one-pager: Cuidatoria.pdf
+        pdfUrl={pdfOnePagerUrl} // one-pager
       />
 
       <TotaisProjeto pdfUrl={pdfProjetoUrl} />
@@ -82,7 +86,7 @@ export default function ONGDoFuturoPage() {
       >
         <div className="relative">
           <span className="absolute -inset-1 rounded-full bg-[var(--cui-teal)]/40 blur-md opacity-80 group-hover:opacity-100 transition" />
-          <Button className="rounded-full h-14 w-14 p-0 bg-[var(--cui-teal)] hover:bg-[#27a196] shadow-xl">
+          <Button className="rounded-full h-14 w-14 p-0 bg-[var(--cui-teal)] hover:bg-[#00427F] shadow-xl">
             <MessageCircle className="h-7 w-7" />
           </Button>
         </div>
@@ -114,15 +118,15 @@ function Hero({
         >
           <div className="flex items-center gap-3 mb-6">
             <img
-              src="/logo-cuidatoria.png"
-              alt="Cuidatoria"
+              src="/sebrae-logo.png"
+              alt="SEBRAE"
               className="h-12 w-auto object-contain drop-shadow"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).style.display = "none";
               }}
             />
             <Badge className="bg-[var(--cui-teal)]/20 text-[var(--cui-teal)] border-[var(--cui-teal)]/30">
-              Programa 360°
+              Proposta para o SEBRAE
             </Badge>
           </div>
 
@@ -132,12 +136,12 @@ function Hero({
 
           <p className="mt-5 text-lg md:text-xl text-white/80 max-w-2xl">
             Diagnóstico em 1 minuto, regularização completa, capacitações práticas, projetos aprováveis, prestação de
-            contas impecável e conexão direta com empresas patrocinadoras.
+            contas impecável e conexão estratégica com o SEBRAE e parceiros para alavancar o ecossistema de impacto.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             {/* “Quero Participar” -> WhatsApp */}
-            <Button asChild className="bg-[var(--cui-teal)] hover:bg-[#27a196]">
+            <Button asChild className="bg-[var(--cui-teal)] hover:bg-[#00427F]">
               <a
                 href={`https://wa.me/${whatsNumber}?text=${preMsgJoin}`}
                 target="_blank"
@@ -145,11 +149,9 @@ function Hero({
                 aria-label="Quero participar via WhatsApp"
                 className="flex items-center gap-2"
               >
-                Quero Participar <ChevronRight className="h-5 w-5" />
+                Quero conhecer com o SEBRAE <ChevronRight className="h-5 w-5" />
               </a>
             </Button>
-
-            
           </div>
 
           <div className="mt-6 flex items-center gap-6 text-white/70">
@@ -157,7 +159,7 @@ function Hero({
               <Sparkles className="h-5 w-5 text-[var(--cui-gold)]" /> Transparência & Impacto
             </div>
             <div className="flex items-center gap-2">
-              <Handshake className="h-5 w-5 text-[var(--cui-orange)]" /> Governo • Empresas • OSC
+              <Handshake className="h-5 w-5 text-[var(--cui-orange)]" /> SEBRAE • Empresas • OSC
             </div>
           </div>
         </motion.div>
@@ -230,13 +232,13 @@ function WhySection() {
             Por que o <span className="text-[var(--cui-teal)]">ONG do Futuro</span> é diferente?
           </h2>
           <p className="mt-4 text-white/80 max-w-2xl">
-            Unimos tecnologia proprietária (DIALOGICS & Edital Certo), mentoria executiva e uma ponte real com
-            patrocinadores. O resultado são OSCs regularizadas, eficientes e prontas para captar e executar recursos com
-            excelência e transparência.
+            Unimos tecnologia proprietária (DIALOGICS &amp; Edital Certo), mentoria executiva e uma ponte real com o{" "}
+            <strong>SEBRAE e parceiros</strong>. O resultado são OSCs regularizadas, eficientes e prontas para captar e
+            executar recursos com excelência, transparência e conexão com programas de empreendedorismo e desenvolvimento.
           </p>
           <ul className="mt-6 grid gap-3 text-white/85">
             {[
-              "Relatórios claros para OSCs e patrocinadores",
+              "Relatórios claros para OSCs, SEBRAE e parceiros",
               "Mapeamento de riscos e prioridades por maturidade",
               "Formação prática com avaliações e Hackathon Social",
               "Prestação de contas guiada, com templates e checklists",
@@ -250,11 +252,11 @@ function WhySection() {
 
         <div className="lg:pl-8">
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-            <h3 className="text-xl font-semibold mb-4">Para patrocinadores</h3>
+            <h3 className="text-xl font-semibold mb-4">Para o SEBRAE e parceiros estratégicos</h3>
             <p className="text-white/80">
-              Entregamos um <strong>dashboard de demandas</strong> e relatórios consolidados de maturidade, facilitando
-              a alocação de recursos com foco em impacto e conformidade. Acompanhe a evolução por OSC e por etapa do
-              programa.
+              Entregamos um <strong>dashboard de demandas e maturidade das OSC</strong>, apoiando o planejamento de
+              programas, chamadas e ações de fomento. É uma base de dados viva para conectar desenvolvimento de negócios,
+              economia criativa e impacto social no território.
             </p>
           </div>
         </div>
@@ -286,7 +288,8 @@ function SpaceHub() {
           </div>
 
           <p className="mt-4 text-white/80 max-w-3xl">
-            Um ponto fixo em Florianópolis/SC para atendimento, capacitações e preparação de projetos — o “Poupa Tempo do 3º Setor”.
+            Um ponto fixo em Florianópolis/SC para atendimento, capacitações e preparação de projetos — o “Poupa Tempo
+            do 3º Setor”. Um HUB que pode ser articulado junto ao SEBRAE como referência de impacto e desenvolvimento.
           </p>
 
           <div className="mt-4 flex flex-wrap gap-4 text-white/70">
@@ -303,7 +306,14 @@ function SpaceHub() {
           <div className="relative rounded-2xl p-[1.5px] bg-gradient-to-br from-[var(--cui-teal)]/50 via-white/10 to-[var(--cui-orange)]/40">
             <div className="relative rounded-2xl overflow-hidden bg-white/5 border border-white/10">
               <div className="relative w-full aspect-[16/9] sm:aspect-[4/3]">
-                <Image src="/images/cuidatoria-hub.png" alt="Fachada — Cuidatoria HUB" fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 420px" />
+                <Image
+                  src="/images/cuidatoria-hub.png"
+                  alt="Fachada — Cuidatoria HUB"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 420px"
+                />
               </div>
               <div className="px-4 py-2 text-sm text-white/80 flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[var(--cui-teal)]" /> Cuidatoria HUB do 3º Setor
@@ -332,7 +342,8 @@ function SpaceHub() {
         </div>
 
         <div className="lg:col-span-12 mt-2 rounded-xl border border-white/10 bg-gradient-to-r from-[var(--cui-teal)]/10 to-[var(--cui-orange)]/10 p-4 text-white/85">
-          <strong>Resultado esperado:</strong> mais regularizações concluídas, projetos prontos para editais e prestação de contas padronizada — tudo monitorado em dashboard.
+          <strong>Resultado esperado:</strong> mais regularizações concluídas, projetos prontos para editais e prestação
+          de contas padronizada — tudo monitorado em dashboard, pronto para diálogo com o SEBRAE.
         </div>
       </div>
     </section>
@@ -371,11 +382,13 @@ function Kpi({
 }
 
 function ImpactoEBeneficios({ whatsNumber, pdfUrl }: { whatsNumber: string; pdfUrl: string }) {
-  const preMsg = encodeURIComponent("Olá! Gostaria de agendar uma apresentação do ONG do Futuro.");
+  const preMsg = encodeURIComponent("Olá! Gostaria de agendar uma apresentação do ONG do Futuro para o SEBRAE.");
   return (
     <section id="impacto" className="py-16">
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-3xl md:text-5xl font-black mb-8">Impacto Social e Benefícios para o Mandato</h2>
+        <h2 className="text-3xl md:text-5xl font-black mb-8">
+          Impacto Social e Benefícios para o <span className="text-[var(--cui-teal)]">SEBRAE</span>
+        </h2>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4 mb-10">
           <Kpi label="OSCs diagnosticadas" value="100" highlight="teal" />
@@ -413,7 +426,8 @@ function ImpactoEBeneficios({ whatsNumber, pdfUrl }: { whatsNumber: string; pdfU
               </li>
             </ul>
             <div className="mt-6 rounded-xl border border-white/10 bg-black/30 p-4 text-white/85">
-              <strong>Efeito multiplicador:</strong> mais OSC aptas ⇒ mais captação, execução correta e serviços consistentes no território.
+              <strong>Efeito multiplicador:</strong> mais OSC aptas ⇒ mais captação, execução correta e serviços
+              consistentes no território.
             </div>
           </div>
 
@@ -422,29 +436,41 @@ function ImpactoEBeneficios({ whatsNumber, pdfUrl }: { whatsNumber: string; pdfU
               <div className="h-10 w-10 rounded-full bg-[var(--cui-gold)]/20 flex items-center justify-center">
                 <Crown className="h-5 w-5 text-[var(--cui-gold)]" />
               </div>
-              <h3 className="text-2xl md:text-3xl font-extrabold">Para o mandato do deputado</h3>
+              <h3 className="text-2xl md:text-3xl font-extrabold">Para o SEBRAE e o ecossistema</h3>
             </div>
             <ul className="space-y-5 text-white/90">
               <li className="flex gap-3">
                 <CheckCircle2 className="h-6 w-6 mt-1 text-[var(--cui-orange)]" />
-                <span><strong>Entregáveis mensais:</strong> relatórios e dashboard com indicadores por OSC, etapa e município.</span>
+                <span>
+                  <strong>Mapa vivo do território:</strong> diagnóstico de 100 OSC com dados de maturidade, atuação e
+                  demandas, apoiando o planejamento do SEBRAE por região e segmento.
+                </span>
               </li>
               <li className="flex gap-3">
                 <ClipboardCheck className="h-6 w-6 mt-1 text-[var(--cui-orange)]" />
-                <span><strong>Transparência &amp; segurança:</strong> trilha, evidências e compliance na aplicação da emenda.</span>
+                <span>
+                  <strong>Pipeline de projetos qualificados:</strong> carteira de projetos estruturados para parceria com
+                  programas de empreendedorismo, economia criativa e negócios de impacto.
+                </span>
               </li>
               <li className="flex gap-3">
                 <Target className="h-6 w-6 mt-1 text-[var(--cui-orange)]" />
-                <span><strong>Presença territorial:</strong> HUB como ponto de referência para cidadãos e OSC.</span>
+                <span>
+                  <strong>Integração com ações do SEBRAE:</strong> OSC preparadas para atuar como parceiras em
+                  capacitações, trilhas formativas e ações de fomento local.
+                </span>
               </li>
               <li className="flex gap-3">
                 <Building2 className="h-6 w-6 mt-1 text-[var(--cui-orange)]" />
-                <span><strong>Legado:</strong> capacidade instalada que permanece após o projeto (equipamentos &amp; processos).</span>
+                <span>
+                  <strong>Legado institucional:</strong> metodologia, dados e HUB físico que permanecem após o projeto e
+                  podem ser replicados para outros municípios/estados.
+                </span>
               </li>
             </ul>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild className="bg-[var(--cui-teal)] hover:bg-[#27a196]">
+              <Button asChild className="bg-[var(--cui-teal)] hover:bg-[#00427F]">
                 <a
                   href={`https://wa.me/${whatsNumber}?text=${preMsg}`}
                   target="_blank"
@@ -491,11 +517,12 @@ function TotaisProjeto({ pdfUrl }: { pdfUrl: string }) {
 
         <p className="text-white/80 max-w-3xl">
           Apresentamos duas opções de alocação. Ambas entregam o ciclo completo de aceleração das OSC. A opção com HUB
-          adiciona infraestrutura permanente de atendimento e acelera resultados no território.
+          adiciona infraestrutura permanente de atendimento e acelera resultados no território, criando uma base que o
+          SEBRAE pode utilizar em diversos programas.
         </p>
 
         <div className="mt-8 grid md:grid-cols-2 gap-6">
-          {/* Cenário A — botão corrigido para degradê ouro→laranja */}
+          {/* Cenário A */}
           <Card className="bg-white/5 border-white/10">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold text-white">Cenário A — Metas 1–7</h3>
@@ -530,7 +557,8 @@ function TotaisProjeto({ pdfUrl }: { pdfUrl: string }) {
             <CardContent className="p-6">
               <h3 className="text-xl font-bold text-white">Cenário B — Metas 1–8 (com HUB)</h3>
               <p className="mt-2 text-white/80">
-                Tudo do Cenário A <strong>+ Equipamentos & Adequações do HUB</strong> para criar o “Poupa Tempo do 3º Setor”.
+                Tudo do Cenário A <strong>+ Equipamentos &amp; Adequações do HUB</strong> para criar o “Poupa Tempo do 3º
+                Setor”.
               </p>
               <ul className="mt-4 space-y-2 text-white/85 text-sm">
                 <li>• Infraestrutura de acolhimento, capacitações e plantões</li>
@@ -553,7 +581,8 @@ function TotaisProjeto({ pdfUrl }: { pdfUrl: string }) {
 
               <div className="mt-5 rounded-lg border border-white/10 bg-black/30 p-3 text-white/80 text-sm">
                 <strong>Por que vale a pena?</strong> O HUB cria capacidade instalada no território, reduz assimetria de
-                informação e acelera regularização e submissões a editais. É um legado que permanece além do ciclo do projeto.
+                informação e acelera regularização e submissões a editais. É um legado que permanece além do ciclo do
+                projeto e pode ser integrado a programas do SEBRAE.
               </div>
             </CardContent>
           </Card>
@@ -579,10 +608,17 @@ function Steps() {
       className="relative py-16 bg-white/5 border-y border-white/10 overflow-hidden"
       style={{
         backgroundImage:
-          "radial-gradient(1200px 600px at 20% -10%, rgba(47,183,173,0.20) 0%, rgba(47,183,173,0.00) 60%), radial-gradient(900px 500px at 110% 20%, rgba(244,165,32,0.18) 0%, rgba(244,165,32,0.00) 60%)",
+          "radial-gradient(1200px 600px at 20% -10%, rgba(0,92,170,0.20) 0%, rgba(0,92,170,0.00) 60%), radial-gradient(900px 500px at 110% 20%, rgba(0,163,224,0.18) 0%, rgba(0,163,224,0.00) 60%)",
       }}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 1.5px)", backgroundSize: "22px 22px" }} />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
+        style={{
+          backgroundImage: "radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 1.5px)",
+          backgroundSize: "22px 22px",
+        }}
+      />
       <div className="relative max-w-7xl mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-black mb-10">As 6 Etapas</h2>
 
@@ -610,7 +646,9 @@ function Steps() {
                           </div>
                           <span className="absolute inset-0 rounded-2xl animate-ping opacity-10 bg-[var(--cui-teal)]" />
                         </div>
-                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--cui-teal)]/15 border border-[var(--cui-teal)]/30 text-[var(--cui-teal)]">{i + 1}ª etapa</span>
+                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--cui-teal)]/15 border border-[var(--cui-teal)]/30 text-[var(--cui-teal)]">
+                          {i + 1}ª etapa
+                        </span>
                       </div>
                       <h3 className="mt-4 text-lg font-semibold tracking-tight">{s.title}</h3>
                       <p className="mt-3 text-white/85 leading-relaxed" dangerouslySetInnerHTML={{ __html: s.desc }} />
@@ -623,7 +661,10 @@ function Steps() {
           })}
         </div>
 
-        <div className="mt-8 text-sm text-white/60">* Haverá bancada avaliadora com empresas convidadas no Hackathon Social.</div>
+        <div className="mt-8 text-sm text-white/60">
+          * Haverá bancada avaliadora com empresas convidadas no Hackathon Social, com possibilidade de incluir o SEBRAE
+          como avaliador e articulador de oportunidades.
+        </div>
       </div>
     </section>
   );
@@ -635,16 +676,18 @@ function SponsorsCTA() {
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-7">
           <h2 className="text-3xl md:text-4xl font-black">
-            Empresas & Emendas: patrocine impacto com <span className="text-[var(--cui-gold)]">evidências</span>.
+            SEBRAE &amp; Parceiros: acelere o ecossistema do{" "}
+            <span className="text-[var(--cui-gold)]">3º Setor Empreendedor</span>.
           </h2>
           <p className="mt-4 text-white/80 max-w-2xl">
-            O ONG do Futuro oferece governança, mensuração e transparência ponta a ponta. Ideal para indicações por
-            emendas, leis de incentivo e políticas ESG.
+            O ONG do Futuro cria uma base de OSC estruturadas para serem parceiras em programas de{" "}
+            <strong>empreendedorismo, economia criativa, negócios de impacto e desenvolvimento local</strong> — com
+            dados, governança e metodologia replicável.
           </p>
           <div className="mt-6 flex gap-3 flex-wrap">
-            <Button asChild className="bg-[var(--cui-orange)] hover:bg-[#d89217]">
+            <Button asChild className="bg-[var(--cui-orange)] hover:bg-[#008FCC]">
               <a href="#contato" className="flex items-center gap-2">
-                <Handshake className="h-5 w-5" /> Quero patrocinar
+                <Handshake className="h-5 w-5" /> Quero discutir parceria
               </a>
             </Button>
 
@@ -663,10 +706,10 @@ function SponsorsCTA() {
           <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[var(--cui-teal)]/10 to-[var(--cui-orange)]/10 p-6">
             <ul className="space-y-3 text-white/85">
               {[
-                "Relatórios consolidados por OSC e por etapa",
-                "Métricas de maturidade e checklist de conformidades",
-                "Evidências de execução e prestação de contas",
-                "Canal direto para match OSC–empresa",
+                "Mapa de OSC parceiras aptas a executar ações do SEBRAE no território.",
+                "Indicadores de maturidade, governança e capacidade de gestão.",
+                "Projetos estruturados para chamadas, editais e programas de fomento.",
+                "Possibilidade de replicar o modelo para outros municípios/estados.",
               ].map((t, i) => (
                 <li key={i} className="flex gap-3 items-start">
                   <CheckCircle2 className="mt-1 h-5 w-5 text-[var(--cui-teal)]" /> {t}
@@ -683,7 +726,6 @@ function SponsorsCTA() {
 function Team() {
   const people = [
     { name: "Aline Pascale", role: "Fundadora e CEO", img: "/team/aline.png", focus: "50% 25%" },
-    { name: "Anderson Ferreira", role: "Diretor de Dados e Relatórios", img: "/team/anderson.png", focus: "50% 35%" },
     { name: "Alessandra Vecchi", role: "Diretora de Desenvolvimento e Soluções", img: "/team/alessandra.png", focus: "50% 25%" },
     { name: "Rafael Cesár", role: "Agente de Inteligência Social", img: "/team/rafael.jpeg", focus: "50% 30%" },
     { name: "Neusa Coelho", role: "CSO de Estratégia", img: "/team/neusa.png", focus: "50% 30%" },
@@ -731,7 +773,12 @@ function Proponente() {
         <div className="lg:col-span-4">
           <div className="relative rounded-2xl p-[1.5px] bg-gradient-to-br from-[var(--cui-teal)]/50 via-white/10 to-[var(--cui-orange)]/40">
             <div className="relative rounded-2xl overflow-hidden bg-white/5 border border-white/10 aspect-[4/3]">
-              <Image src="/images/circulos-logo.png" alt="Círculos de Hospitalidade — Logo" fill className="object-contain p-6" />
+              <Image
+                src="/images/circulos-logo.png"
+                alt="Círculos de Hospitalidade — Logo"
+                fill
+                className="object-contain p-6"
+              />
             </div>
           </div>
         </div>
@@ -766,7 +813,8 @@ function Proponente() {
 
           <p className="mt-6 text-white/80">
             A OSC proponente responde pela execução, governança e prestação de contas do projeto, assegurando
-            conformidade com a legislação e transparência das etapas e resultados.
+            conformidade com a legislação e transparência das etapas e resultados — uma base segura para parcerias com o
+            SEBRAE.
           </p>
         </div>
       </div>
@@ -786,7 +834,8 @@ function Footer() {
             <span className="text-xl font-semibold">Cuidatoria — ONG do Futuro</span>
           </div>
           <p className="text-white/70 max-w-xl">
-            Junte-se a nós para fortalecer 100 OSC com tecnologia, metodologia e conexão real com patrocinadores.
+            Junte-se a nós para fortalecer 100 OSC com tecnologia, metodologia e conexão real com o SEBRAE e parceiros,
+            construindo um ecossistema sustentável de impacto.
           </p>
         </div>
         <div className="justify-self-start md:justify-self-end">
